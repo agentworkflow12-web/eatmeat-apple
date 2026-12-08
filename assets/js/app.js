@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Meet&Eat · Dukandar app logic
+   EatMeat · Dukandar app logic
    Single page app: auth, dashboard, orders, menu, settings, invoice printing.
    ========================================================================== */
 
@@ -669,7 +669,7 @@ function renderSettings(box) {
 }
 
 function publicUrl() {
-  const base = (window.FOODRUSH_SITE || 'https://foodrush.pages.dev').replace(/\/$/, '');
+  const base = (window.EATMEAT_SITE || 'https://eatmeat.online').replace(/\/$/, '');
   return base + '/store.html?s=' + (state.shop ? state.shop.slug : '');
 }
 
@@ -727,7 +727,7 @@ function receiptHTML(o) {
   return `
     <div class="receipt">
       <div class="receipt-top">
-        <h3>${esc(shop.name || 'Meet&Eat')}</h3>
+        <h3>${esc(shop.name || 'EatMeat')}</h3>
         <div style="font-size:11.5px;color:var(--muted);margin-top:3px">${esc(shop.address || '')}</div>
         <div style="font-size:11.5px;color:var(--muted)">${esc(shop.phone || '')}</div>
         <div class="no">${esc(o.order_no)}</div>
@@ -748,7 +748,7 @@ function receiptHTML(o) {
       <div class="receipt-line" style="border:0"><span>Subtotal</span><span>${money(o.subtotal)}</span></div>
       <div class="receipt-line" style="border:0"><span>Delivery</span><span>${o.delivery_fee ? money(o.delivery_fee) : 'Free'}</span></div>
       <div class="receipt-total"><span>Total</span><span>${money(o.total)}</span></div>
-      <div class="receipt-foot">Cash on delivery · Shukriya!<br />Meet&Eat</div>
+      <div class="receipt-foot">Cash on delivery · Shukriya!<br />EatMeat</div>
     </div>`;
 }
 
