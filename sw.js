@@ -1,8 +1,8 @@
-/* Meet&Eat dukandar app · service worker
+/* EatMeat dukandar app · service worker
    Shell is cached so the app opens instantly and survives a flaky connection.
    API calls always go to the network (live data must never be stale). */
 
-const CACHE = 'meetneat-app-v1';
+const CACHE = 'eatmeat-app-v1';
 const SHELL = [
   './',
   './index.html',
