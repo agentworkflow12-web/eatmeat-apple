@@ -1,17 +1,9 @@
-# Meet & Eat · web app (iPhone, iPad, Mac)
+# EatMeat for iPhone and iPad
 
-Yeh wohi dukandar app hai jo Safari aur har browser mein chalti hai.
+The official EatMeat web app for iPhone and iPad. Open it in Safari and add it to your home screen.
 
-## iPhone / iPad pe install
-1. Safari mein kholein: https://agentworkflow12-web.github.io/meetneat-apple/
-2. Neeche **Share** ka button dabayein.
-3. **Add to Home Screen** chunein.
+- Website: https://eatmeat.online
+- All download options: https://eatmeat.online/install
+- Open a shop: https://eatmeat.online/sell
 
-Bas. Icon home screen pe aa jayega aur app poore screen pe khulegi,
-browser ka address bar nazar nahi aayega.
-
-## Mac pe install
-Safari mein kholein, phir **File > Add to Dock**.
-
-## Note
-Yeh page har push pe khud update hota hai (GitHub Actions).
+EatMeat connects local food shops with customers nearby. Sellers set their own menu, delivery charge and coupons; customers pay cash on delivery. Free to start, no commission.
