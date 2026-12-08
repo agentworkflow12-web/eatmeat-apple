@@ -1,7 +1,7 @@
-/* Meet&Eat dukandar app · shared helpers */
+/* EatMeat dukandar app · shared helpers */
 
-const API = (window.FOODRUSH_API || '').replace(/\/$/, '');
-const TOKEN_KEY = 'meetneat_token';
+const API = (window.EATMEAT_API || '').replace(/\/$/, '');
+const TOKEN_KEY = 'eatmeat_token';
 
 const getToken = () => localStorage.getItem(TOKEN_KEY) || '';
 const setToken = (t) => localStorage.setItem(TOKEN_KEY, t);
