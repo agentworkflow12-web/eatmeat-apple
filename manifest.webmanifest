@@ -1,0 +1,23 @@
+{
+  "name": "Meet&Eat Dukandar",
+  "short_name": "Meet&Eat",
+  "description": "Apne dukan ka menu, order aur invoice, aik jagah.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#fbf6ee",
+  "theme_color": "#14100c",
+  "lang": "ur-PK",
+  "dir": "ltr",
+  "categories": ["business", "food", "productivity"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Naye orders", "url": "./index.html#orders" },
+    { "name": "Menu", "url": "./index.html#menu" }
+  ]
+}
