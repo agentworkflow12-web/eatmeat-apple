@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Meet&amp;Eat · Dukandar app</title>
+<meta name="description" content="Apne dukan ka menu, order aur invoice, sab aik jagah." />
+<meta name="theme-color" content="#14100c" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="apple-touch-icon" href="icons/icon-192.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23e1543a'/%3E%3Cpath d='M9 20c0-4 3.1-7 7-7s7 3 7 7' stroke='%23fff' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='10' r='1.8' fill='%23fff'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="assets/css/app.css" />
+</head>
+<body>
+
+<!-- ============================================================ auth -->
+<section class="auth-screen" id="authScreen">
+  <div class="auth-art">
+    <a class="brand" href="#">
+      <span class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M5 16a7 7 0 0 1 14 0"/><path d="M3 20h18"/><circle cx="12" cy="6" r="1.6" fill="currentColor" stroke="none"/></svg>
+      </span>
+      <span>Meet<b>&amp;Eat</b></span>
+    </a>
+    <div>
+      <h2>Aap ki dukan, <em>poora shehar</em> ka menu.</h2>
+      <ul class="auth-points">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M20 7 9 18l-5-5"/></svg> Menu daalein, website pe live ho jayein</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M20 7 9 18l-5-5"/></svg> Order aaye to app pe foran nazar aaye</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M20 7 9 18l-5-5"/></svg> Invoice print karein, cash delivery pe lein</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M20 7 9 18l-5-5"/></svg> Mobile aur laptop, dono pe install</li>
+      </ul>
+    </div>
+    <p style="font-size:12.5px;color:rgba(251,246,238,.5)">Cash on delivery · Koi commission nahi</p>
+  </div>
+
+  <div class="auth-form-wrap">
+    <div class="auth-form">
+      <a class="brand" href="#">
+        <span class="brand-mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M5 16a7 7 0 0 1 14 0"/><path d="M3 20h18"/><circle cx="12" cy="6" r="1.6" fill="currentColor" stroke="none"/></svg>
+        </span>
+        <span>Meet<b>&amp;Eat</b></span>
+      </a>
+
+      <h1 id="authTitle">Khush aamdeed</h1>
+      <p id="authSub">Apna number aur password daal kar andar aayein.</p>
+
+      <div class="tabs">
+        <button data-tab="login" aria-selected="true">Login</button>
+        <button data-tab="register" aria-selected="false">Naya account</button>
+      </div>
+
+      <form id="loginForm">
+        <div class="field">
+          <label for="lphone">Mobile number</label>
+          <input id="lphone" name="phone" inputmode="tel" required placeholder="03xx xxxxxxx" autocomplete="username" />
+        </div>
+        <div class="field">
+          <label for="lpass">Password</label>
+          <input id="lpass" name="password" type="password" required placeholder="••••••" autocomplete="current-password" />
+        </div>
+        <button class="btn block" type="submit" id="loginBtn" style="margin-top:6px">Andar aayein</button>
+      </form>
+
+      <form id="registerForm" hidden>
+        <div class="field">
+          <label for="rshop">Dukan ka naam</label>
+          <input id="rshop" name="shop_name" required placeholder="Misal: Bismillah Biryani House" />
+        </div>
+        <div class="field">
+          <label for="rowner">Aap ka naam</label>
+          <input id="rowner" name="owner_name" required placeholder="Poora naam" />
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="rphone">Mobile number</label>
+            <input id="rphone" name="phone" inputmode="tel" required placeholder="03xx xxxxxxx" autocomplete="username" />
+          </div>
+          <div class="field">
+            <label for="rcity">Shehar</label>
+            <input id="rcity" name="city" placeholder="Lahore" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="rcat">Kis qism ka karobar?</label>
+          <select id="rcat" name="category">
+            <option value="">Chunein</option>
+            <option>Biryani</option>
+            <option>Fast food</option>
+            <option>Kiryana</option>
+            <option>Bakery</option>
+            <option>Chai aur nashta</option>
+            <option>Taza phal</option>
+            <option>Mithai</option>
+            <option>Mashroobat</option>
+            <option>Desi khana</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="raddr">Dukan ka pata</label>
+          <textarea id="raddr" name="address" placeholder="Dukan ka number, gali, ilaqa"></textarea>
+        </div>
+        <div class="field">
+          <label for="rpass">Password</label>
+          <input id="rpass" name="password" type="password" required placeholder="Kam az kam 6 characters" autocomplete="new-password" />
+        </div>
+        <button class="btn block accent" type="submit" id="registerBtn" style="margin-top:6px">Store register karein</button>
+        <p class="hint" style="margin-top:10px;text-align:center;font-size:11.5px;color:var(--muted-2)">
+          Register karne ke baad aap ka store approve kiya jayega.
+        </p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================= app -->
+<div class="app" id="appShell" hidden>
+  <aside class="side">
+    <a class="brand" href="#">
+      <span class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M5 16a7 7 0 0 1 14 0"/><path d="M3 20h18"/><circle cx="12" cy="6" r="1.6" fill="currentColor" stroke="none"/></svg>
+      </span>
+      <span>Meet<b>&amp;Eat</b></span>
+    </a>
+
+    <div class="shop-chip" id="shopChip"></div>
+
+    <button class="nav-item" data-view="dashboard">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3" y="3" width="7" height="9" rx="1.6"/><rect x="14" y="3" width="7" height="5" rx="1.6"/><rect x="3" y="16" width="7" height="5" rx="1.6"/><rect x="14" y="12" width="7" height="9" rx="1.6"/></svg>
+      Dashboard
+    </button>
+    <button class="nav-item" data-view="orders">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16l-1.6 12H5.6z"/><path d="M9 7V5.2a3 3 0 0 1 6 0V7"/></svg>
+      Orders <span class="badge" id="navBadge" hidden>0</span>
+    </button>
+    <button class="nav-item" data-view="menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M5 5h14M5 12h14M5 19h9"/></svg>
+      Menu
+    </button>
+    <button class="nav-item" data-view="settings">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6"/></svg>
+      Settings
+    </button>
+
+    <div class="side-foot">
+      <button class="nav-item" id="installBtn" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 4v11M8 11l4 4 4-4M5 20h14"/></svg>
+        App install karein
+      </button>
+      <button class="nav-item" id="logoutBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M15 17l5-5-5-5M20 12H9M12 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h6"/></svg>
+        Logout
+      </button>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div>
+        <h1 id="viewTitle">Dashboard</h1>
+        <div class="sub" id="viewSub"></div>
+      </div>
+      <div id="topActions"></div>
+    </header>
+    <div class="view" id="view"></div>
+  </div>
+</div>
+
+<nav class="tabbar" id="tabbar" hidden>
+  <button data-view="dashboard">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3" y="3" width="7" height="9" rx="1.6"/><rect x="14" y="3" width="7" height="5" rx="1.6"/><rect x="3" y="16" width="7" height="5" rx="1.6"/><rect x="14" y="12" width="7" height="9" rx="1.6"/></svg>
+    Home
+  </button>
+  <button data-view="orders">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16l-1.6 12H5.6z"/><path d="M9 7V5.2a3 3 0 0 1 6 0V7"/></svg>
+    Orders <span class="badge" id="tabBadge" hidden>0</span>
+  </button>
+  <button data-view="menu">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M5 5h14M5 12h14M5 19h9"/></svg>
+    Menu
+  </button>
+  <button data-view="settings">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6"/></svg>
+    Settings
+  </button>
+</nav>
+
+<!-- product modal -->
+<div class="modal" id="productModal">
+  <div class="modal-card">
+    <div class="modal-head">
+      <div>
+        <h2 id="pmTitle">Naya item</h2>
+        <p class="sub" style="font-size:12.5px;color:var(--muted-2);margin-top:4px">Jo cheez website pe nazar aayegi.</p>
+      </div>
+      <button class="icon-btn" data-close="productModal" aria-label="Band karein">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <form id="productForm">
+        <input type="hidden" name="item_id" />
+        <div class="field">
+          <label for="pname">Item ka naam</label>
+          <input id="pname" name="name" required placeholder="Chicken Biryani (half)" />
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="pprice">Price (Rs)</label>
+            <input id="pprice" name="price" inputmode="numeric" required placeholder="350" />
+          </div>
+          <div class="field">
+            <label for="pcompare">Pehle ki price (optional)</label>
+            <input id="pcompare" name="compare_price" inputmode="numeric" placeholder="400" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="pcat">Category</label>
+          <input id="pcat" name="category" placeholder="Biryani, Sides, Drinks…" list="catList" />
+          <datalist id="catList"></datalist>
+        </div>
+        <div class="field">
+          <label for="pdesc">Tafseel (optional)</label>
+          <textarea id="pdesc" name="description" placeholder="Kya cheez hai, kitni plate, kya sath aata hai"></textarea>
+        </div>
+        <div class="field">
+          <label>Photo</label>
+          <div class="upload-row">
+            <img id="pPreview" class="upload-prev" alt="" hidden />
+            <label class="upload-btn" for="pfile">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M4 17l5-5 4 4 3-2 4 4"/></svg>
+              <span id="pFileLabel">Photo chunein</span>
+              <input id="pfile" type="file" accept="image/*" hidden />
+            </label>
+            <button type="button" class="btn ghost sm" id="pClear" hidden>Hatayein</button>
+          </div>
+          <input type="hidden" name="image_url" />
+          <span class="hint" id="pUploadHint">Photo device se chunein. App khud chhoti kar ke bhejti hai.</span>
+        </div>
+        <div class="modal-foot">
+          <button class="btn accent" type="submit" id="pSave" style="flex:1">Save karein</button>
+          <button class="btn ghost" type="button" data-close="productModal">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- invoice modal -->
+<div class="modal" id="invoiceModal">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h2>Invoice</h2>
+      <button class="icon-btn" data-close="invoiceModal" aria-label="Band karein">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div id="invoiceBox"></div>
+      <div class="modal-foot">
+        <button class="btn" id="printBtn" style="flex:1">Print / PDF</button>
+        <button class="btn ghost" data-close="invoiceModal">Band</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="printRoot"></div>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
