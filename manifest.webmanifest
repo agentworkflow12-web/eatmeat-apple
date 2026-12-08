@@ -1,6 +1,6 @@
 {
-  "name": "Meet&Eat Dukandar",
-  "short_name": "Meet&Eat",
+  "name": "EatMeat Dukandar",
+  "short_name": "EatMeat",
   "description": "Apne dukan ka menu, order aur invoice, aik jagah.",
   "start_url": "./index.html",
   "scope": "./",
