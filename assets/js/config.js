@@ -1,6 +1,6 @@
 /* ==========================================================================
-   Meet&Eat dukandar app config
+   EatMeat dukandar app config
    ========================================================================== */
 
-window.FOODRUSH_API = 'https://meetneat-api.pages.dev';
-window.FOODRUSH_SITE = 'https://meetneat.pages.dev';
+window.EATMEAT_API = 'https://api.eatmeat.online';
+window.EATMEAT_SITE = 'https://eatmeat.online';
